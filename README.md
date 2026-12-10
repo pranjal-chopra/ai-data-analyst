@@ -2,9 +2,9 @@
 
 Upload one or more CSV files and ask questions in plain English. The app answers with numbers computed from your data, shows the SQL and pandas code behind each answer, draws charts, flags anomalies with explanations, and remembers the conversation.
 
-Built for the Digital Back Office AI Engineer assignment.
 
-> **Demo:** add your demo video link here (10 to 30 seconds).
+
+> **Demo:** demo video link here (10 to 30 seconds).
 > **Screenshots:** add images to `docs/screenshots/` and link them here.
 >
 > ```md
