@@ -1,0 +1,445 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Data Analyst</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/marked/12.0.2/marked.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/dompurify/3.1.6/purify.min.js"></script>
+<style>
+:root {
+  --ink: #14232b; --muted: #5b6f77; --bg: #eff3f3; --panel: #ffffff; --line: #d3dddd;
+  --accent: #0b8585; --accent-ink: #ffffff; --accent-soft: #dff1f0; --warn: #a15c07; --warn-soft: #fbefd9;
+  --danger: #b3261e; --code-bg: #f4f7f7;
+  --sans: "Instrument Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --ink: #e4eeee; --muted: #93a8ad; --bg: #0f1a1e; --panel: #162429; --line: #27393f;
+    --accent: #3cc2bd; --accent-ink: #062022; --accent-soft: #123a3b; --warn: #e5b05a; --warn-soft: #3a2c12;
+    --danger: #ff8a80; --code-bg: #101c20; }
+}
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; }
+body { font: 15px/1.55 var(--sans); color: var(--ink); background: var(--bg); }
+button, input { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.app { display: grid; grid-template-columns: 320px 1fr; height: 100%; }
+.rail { background: var(--panel); border-right: 1px solid var(--line); padding: 20px; overflow-y: auto; display: flex; flex-direction: column; gap: 20px; }
+.brand { font-size: 18px; font-weight: 600; letter-spacing: -0.01em; }
+.brand small { display: block; font-size: 13px; font-weight: 400; color: var(--muted); margin-top: 2px; }
+.rail h2 { font-size: 13px; font-weight: 600; margin: 0 0 8px; color: var(--muted); }
+
+.drop { border: 1.5px dashed var(--line); border-radius: 10px; padding: 18px 14px; text-align: center; color: var(--muted); transition: border-color .15s, background .15s; }
+.drop.over { border-color: var(--accent); background: var(--accent-soft); }
+.drop button { background: none; border: 0; color: var(--accent); font-weight: 600; padding: 0; text-decoration: underline; }
+.drop p { margin: 4px 0 0; font-size: 13px; }
+
+.ds { border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; margin-bottom: 8px; }
+.ds-head { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; }
+.ds-name { font-family: var(--mono); font-size: 13px; font-weight: 500; }
+.ds-meta { font-size: 12px; color: var(--muted); }
+.ds details { margin-top: 6px; font-size: 12px; }
+.ds summary { cursor: pointer; color: var(--muted); }
+.ds ul { list-style: none; padding: 0; margin: 6px 0 0; max-height: 160px; overflow: auto; }
+.ds li { display: flex; justify-content: space-between; font-family: var(--mono); font-size: 12px; padding: 1px 0; }
+.ds li span:last-child { color: var(--muted); }
+.ds .x { background: none; border: 0; color: var(--muted); font-size: 16px; line-height: 1; padding: 0 2px; }
+.ds .x:hover { color: var(--danger); }
+.note { font-size: 12px; color: var(--warn); margin-top: 4px; }
+
+.tools { display: grid; gap: 8px; }
+.btn { border: 1px solid var(--line); background: var(--panel); border-radius: 8px; padding: 8px 12px; text-align: left; }
+.btn:hover:not(:disabled) { border-color: var(--accent); }
+.btn:disabled { opacity: .5; cursor: not-allowed; }
+
+.main { display: flex; flex-direction: column; min-width: 0; height: 100%; }
+.feed { flex: 1; overflow-y: auto; padding: 24px clamp(16px, 5vw, 56px); display: flex; flex-direction: column; gap: 18px; }
+.empty { margin: auto; max-width: 560px; text-align: center; color: var(--muted); }
+.empty h1 { font-size: 26px; letter-spacing: -0.02em; color: var(--ink); margin: 0 0 8px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 16px; }
+.chip { border: 1px solid var(--line); background: var(--panel); border-radius: 999px; padding: 6px 14px; font-size: 14px; }
+.chip:hover:not(:disabled) { border-color: var(--accent); color: var(--accent); }
+.chip:disabled { opacity: .5; cursor: not-allowed; }
+
+.msg-user { align-self: flex-end; max-width: min(640px, 85%); background: var(--accent); color: var(--accent-ink); padding: 10px 14px; border-radius: 14px 14px 4px 14px; white-space: pre-wrap; }
+.card { align-self: stretch; max-width: 860px; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+.card-body { padding: 16px 18px; }
+.card-body > :first-child { margin-top: 0; } .card-body > :last-child { margin-bottom: 0; }
+.card table, .tabpane table { border-collapse: collapse; font-size: 13px; margin: 8px 0; }
+.card th, .card td { border-bottom: 1px solid var(--line); padding: 5px 10px; text-align: left; }
+.card td.num { text-align: right; font-variant-numeric: tabular-nums; }
+.tablewrap { overflow-x: auto; max-height: 320px; overflow-y: auto; }
+.chartbox { padding: 4px 18px 16px; height: 320px; position: relative; }
+.progress { color: var(--muted); font-size: 14px; display: grid; gap: 4px; }
+.progress .step.err { color: var(--danger); }
+.dots::after { content: ""; display: inline-block; width: 1.2em; text-align: left; animation: dots 1.2s steps(4) infinite; }
+@keyframes dots { 0% { content: ""; } 25% { content: "."; } 50% { content: ".."; } 75% { content: "..."; } }
+
+.tabs { display: flex; gap: 2px; border-top: 1px solid var(--line); padding: 0 10px; background: var(--code-bg); overflow-x: auto; }
+.tab { background: none; border: 0; border-bottom: 2px solid transparent; padding: 9px 10px; color: var(--muted); font-size: 13px; white-space: nowrap; }
+.tab[aria-selected="true"] { color: var(--ink); border-color: var(--accent); font-weight: 600; }
+.tabpane { padding: 12px 18px 16px; border-top: 1px solid var(--line); font-size: 14px; }
+pre { margin: 0; background: var(--code-bg); border: 1px solid var(--line); border-radius: 8px; padding: 12px; overflow: auto; font: 12.5px/1.5 var(--mono); position: relative; }
+.copy { position: absolute; top: 6px; right: 6px; font-size: 12px; padding: 2px 8px; border: 1px solid var(--line); background: var(--panel); border-radius: 6px; }
+.codewrap { position: relative; }
+.flag { border-left: 3px solid var(--warn); background: var(--warn-soft); padding: 8px 12px; border-radius: 0 8px 8px 0; margin: 8px 0; font-size: 13px; }
+.flag b { font-family: var(--mono); font-weight: 500; }
+.follow { display: flex; flex-wrap: wrap; gap: 8px; padding: 0 18px 16px; }
+.warn { color: var(--warn); font-size: 13px; padding: 0 18px 12px; }
+.err-card { border-color: var(--danger); } .err-card .card-body { color: var(--danger); }
+
+.composer { padding: 12px clamp(16px, 5vw, 56px) 20px; background: linear-gradient(transparent, var(--bg) 30%); }
+.composer form { display: flex; gap: 8px; max-width: 860px; }
+.composer input { flex: 1; padding: 12px 14px; border-radius: 10px; border: 1px solid var(--line); background: var(--panel); }
+.composer .send { background: var(--accent); color: var(--accent-ink); border: 0; border-radius: 10px; padding: 0 20px; font-weight: 600; }
+.composer .send:disabled { opacity: .5; cursor: not-allowed; }
+.sr { position: absolute; left: -9999px; }
+
+@media (max-width: 820px) {
+  .app { grid-template-columns: 1fr; grid-template-rows: auto 1fr; }
+  .rail { border-right: 0; border-bottom: 1px solid var(--line); max-height: 40vh; }
+}
+@media (prefers-reduced-motion: reduce) { .dots::after { animation: none; content: "..."; } }
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="rail">
+    <div class="brand">AI Data Analyst<small>Ask questions about your CSV files</small></div>
+
+    <section>
+      <h2>Your data</h2>
+      <div class="drop" id="drop">
+        <button type="button" id="pick">Choose CSV files</button> or drop them here
+        <p>Up to 10 files, 25 MB each</p>
+        <input type="file" id="file" accept=".csv,text/csv" multiple hidden>
+      </div>
+      <div id="upload-msg" class="note" role="status"></div>
+    </section>
+
+    <section><div id="datasets"></div></section>
+
+    <section>
+      <h2>Quick checks</h2>
+      <div class="tools">
+        <button class="btn" id="btn-anom" disabled>Find anomalies</button>
+        <button class="btn" id="btn-quality" disabled>Check data quality</button>
+        <button class="btn" id="btn-report" disabled>Download report</button>
+        <button class="btn" id="btn-reset" disabled>Clear session</button>
+      </div>
+    </section>
+  </aside>
+
+  <main class="main">
+    <div class="feed" id="feed" aria-live="polite"></div>
+    <div class="composer">
+      <form id="form">
+        <label class="sr" for="q">Ask a question</label>
+        <input id="q" autocomplete="off" placeholder="Upload a file, then ask something like: which region earns the most?" disabled>
+        <button class="send" id="send" disabled>Ask</button>
+      </form>
+    </div>
+  </main>
+</div>
+
+<script>
+const $ = (s) => document.querySelector(s);
+const sid = sessionStorage.getItem("sid") || (crypto.randomUUID ? crypto.randomUUID() : String(Date.now()) + Math.random().toString(16).slice(2));
+sessionStorage.setItem("sid", sid);
+let apiKey = sessionStorage.getItem("apikey") || "";
+let datasets = [];
+let busy = false;
+const charts = [];
+
+const EXAMPLES = [
+  "Which region generated the highest revenue?",
+  "Show monthly sales trends.",
+  "Which products are underperforming?",
+  "What are the top five customers?",
+  "Generate SQL for this analysis.",
+  "Detect anomalies in the dataset.",
+];
+
+function h(tag, attrs = {}, ...kids) {
+  const el = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) {
+    if (k === "class") el.className = v;
+    else if (k.startsWith("on")) el.addEventListener(k.slice(2), v);
+    else if (v !== false && v != null) el.setAttribute(k, v);
+  }
+  for (const kid of kids.flat()) if (kid != null) el.append(kid.nodeType ? kid : document.createTextNode(kid));
+  return el;
+}
+
+async function api(path, opts = {}) {
+  const headers = { "X-Session-Id": sid, ...(apiKey ? { "X-API-Key": apiKey } : {}), ...(opts.headers || {}) };
+  let res = await fetch(path, { ...opts, headers });
+  if (res.status === 401) {
+    apiKey = prompt("This server needs an API key:") || "";
+    sessionStorage.setItem("apikey", apiKey);
+    res = await fetch(path, { ...opts, headers: { ...headers, "X-API-Key": apiKey } });
+  }
+  return res;
+}
+
+function errText(body) {
+  const d = body && body.detail;
+  if (Array.isArray(d)) return d.map((e) => (e.error ? e.error : e.msg || JSON.stringify(e))).join(" ");
+  return typeof d === "string" ? d : "Something went wrong.";
+}
+
+function md(text) {
+  try { return DOMPurify.sanitize(marked.parse(text)); }
+  catch { const d = document.createElement("div"); d.textContent = text; return d.innerHTML; }
+}
+
+/* ---------- datasets ---------- */
+function renderDatasets() {
+  const box = $("#datasets");
+  box.replaceChildren(...datasets.map((d) => h("div", { class: "ds" },
+    h("div", { class: "ds-head" },
+      h("span", { class: "ds-name" }, d.table),
+      h("button", { class: "x", title: `Remove ${d.table}`, "aria-label": `Remove ${d.table}`, onclick: () => removeDataset(d.table) }, "\u00d7")),
+    h("div", { class: "ds-meta" }, `${d.rows.toLocaleString()} rows, ${d.columns.length} columns, from ${d.filename}`),
+    h("details", {}, h("summary", {}, "Columns"),
+      h("ul", {}, d.columns.map((c) => h("li", {}, h("span", {}, c.name), h("span", {}, c.dtype))))),
+    ...d.warnings.map((w) => h("div", { class: "note" }, w)))));
+  const has = datasets.length > 0;
+  for (const id of ["#btn-anom", "#btn-quality", "#btn-report", "#btn-reset", "#q", "#send"]) $(id).disabled = !has || (busy && id !== "#btn-reset");
+  document.querySelectorAll(".chip").forEach((c) => (c.disabled = !has));
+  const ph = has ? "Ask about your data" : "Upload a file, then ask something like: which region earns the most?";
+  $("#q").placeholder = ph;
+}
+
+async function loadDatasets() {
+  const res = await api("/api/datasets");
+  if (res.ok) datasets = (await res.json()).datasets;
+  renderDatasets();
+}
+
+async function upload(fileList) {
+  const files = [...fileList].filter(Boolean);
+  if (!files.length) return;
+  const form = new FormData();
+  files.forEach((f) => form.append("files", f));
+  $("#upload-msg").textContent = "Uploading...";
+  const res = await api("/api/upload", { method: "POST", body: form });
+  const body = await res.json().catch(() => ({}));
+  if (!res.ok) { $("#upload-msg").textContent = errText(body); return; }
+  const problems = (body.errors || []).map((e) => e.error).join(" ");
+  $("#upload-msg").textContent = problems;
+  await loadDatasets();
+  if (feedIsEmpty()) renderEmpty();
+}
+
+async function removeDataset(table) {
+  await api(`/api/datasets/${encodeURIComponent(table)}`, { method: "DELETE" });
+  await loadDatasets();
+}
+
+/* ---------- feed ---------- */
+const feed = $("#feed");
+const feedIsEmpty = () => !!feed.querySelector(".empty");
+function scrollDown() { feed.scrollTop = feed.scrollHeight; }
+
+function renderEmpty() {
+  const has = datasets.length > 0;
+  feed.replaceChildren(h("div", { class: "empty" },
+    h("h1", {}, has ? "What would you like to know?" : "Start by adding a CSV"),
+    h("p", {}, has ? "Ask in plain English. You get the answer, the SQL behind it, and the reasoning." : "Drop one or more CSV files on the left. Try the files in sample_data/ to explore."),
+    h("div", { class: "chips" }, EXAMPLES.map((e) => h("button", { class: "chip", disabled: !has, onclick: () => ask(e) }, e)))));
+}
+
+function fmt(v) { return typeof v === "number" ? v.toLocaleString(undefined, { maximumFractionDigits: 2 }) : v == null ? "" : String(v); }
+
+function tableEl(t) {
+  return h("div", { class: "tablewrap" }, h("table", {},
+    h("thead", {}, h("tr", {}, t.columns.map((c) => h("th", {}, c)))),
+    h("tbody", {}, t.rows.map((r) => h("tr", {}, r.map((v) => h("td", { class: typeof v === "number" ? "num" : "" }, fmt(v))))))));
+}
+
+function codeEl(text) {
+  const pre = h("pre", {}, h("code", {}, text));
+  const btn = h("button", { class: "copy", type: "button", onclick: async () => { await navigator.clipboard.writeText(text); btn.textContent = "Copied"; setTimeout(() => (btn.textContent = "Copy"), 1200); } }, "Copy");
+  return h("div", { class: "codewrap" }, pre, btn);
+}
+
+function palette() {
+  const s = getComputedStyle(document.documentElement);
+  const accent = s.getPropertyValue("--accent").trim();
+  return { accent, ink: s.getPropertyValue("--ink").trim(), line: s.getPropertyValue("--line").trim(),
+    series: [accent, "#d9822b", "#5b7fc7", "#9a62b8", "#7aa33d", "#c75b7a", "#4d9dc9", "#a08a3c"] };
+}
+
+function chartEl(spec) {
+  const box = h("div", { class: "chartbox" });
+  const canvas = h("canvas", { role: "img", "aria-label": spec.title || "Chart" });
+  box.append(canvas);
+  queueMicrotask(() => {
+    if (!window.Chart) { box.textContent = "Chart library could not be loaded."; return; }
+    const p = palette();
+    const pie = spec.type === "pie" || spec.type === "doughnut";
+    const type = spec.type === "area" ? "line" : spec.type;
+    const datasets = spec.datasets.map((d, i) => {
+      const color = p.series[i % p.series.length];
+      return pie
+        ? { label: d.label, data: d.data, backgroundColor: spec.labels.map((_, j) => p.series[j % p.series.length]) }
+        : { label: d.label, data: d.data, borderColor: color, backgroundColor: spec.type === "bar" ? color : color + (spec.type === "area" ? "33" : "cc"),
+            fill: spec.type === "area", tension: 0.25, pointRadius: spec.type === "scatter" ? 3 : 2 };
+    });
+    charts.push(new Chart(canvas, {
+      type, data: { labels: spec.labels, datasets },
+      options: {
+        responsive: true, maintainAspectRatio: false,
+        plugins: { title: { display: !!spec.title, text: spec.title, color: p.ink, font: { size: 14, weight: "600" } },
+                   legend: { display: pie || datasets.length > 1, labels: { color: p.ink } } },
+        scales: pie ? {} : {
+          x: { title: { display: true, text: spec.x_label, color: p.ink }, ticks: { color: p.ink, maxTicksLimit: 12 }, grid: { color: p.line } },
+          y: { title: { display: true, text: spec.y_label, color: p.ink }, ticks: { color: p.ink }, grid: { color: p.line } } },
+      },
+    }));
+  });
+  return box;
+}
+
+function anomalyEl(reports) {
+  const wrap = h("div", {});
+  for (const r of reports) {
+    wrap.append(h("p", {}, h("b", {}, r.table), `: ${r.total_flagged} flagged. Method: ${r.method}.`));
+    if (!r.findings.length) wrap.append(h("p", { class: "ds-meta" }, `Checked ${r.columns_checked.join(", ") || "no numeric columns"}. Nothing unusual.`));
+    for (const f of r.findings) {
+      wrap.append(h("p", {}, h("b", {}, f.column), ` has ${f.flagged} unusual values. Normal range is ${fmt(f.lower_bound)} to ${fmt(f.upper_bound)}, median ${fmt(f.median)}.`));
+      for (const ex of f.examples.slice(0, 5))
+        wrap.append(h("div", { class: "flag" }, h("b", {}, `Row ${ex.row}`), ` ${ex.reason}`,
+          h("div", { class: "ds-meta" }, Object.entries(ex.context).map(([k, v]) => `${k}: ${v}`).join(", "))));
+    }
+  }
+  return wrap;
+}
+
+function qualityEl(reports) {
+  const wrap = h("div", {});
+  for (const r of reports) {
+    wrap.append(h("p", {}, h("b", {}, r.table), `: quality score ${r.score}/100 across ${r.rows.toLocaleString()} rows.`));
+    if (!r.issues.length) wrap.append(h("p", { class: "ds-meta" }, "No issues found."));
+    for (const i of r.issues) wrap.append(h("div", { class: "flag" }, h("b", {}, i.severity), i.column ? ` ${i.column}: ` : " ", i.message));
+  }
+  return wrap;
+}
+
+function answerCard(r) {
+  const body = h("div", { class: "card-body" });
+  body.innerHTML = md(r.answer);
+  const card = h("div", { class: "card" }, body);
+  if (r.chart) card.append(chartEl(r.chart));
+  r.warnings.forEach((w) => card.append(h("div", { class: "warn" }, w)));
+
+  const panes = [];
+  if (r.reasoning) panes.push(["Reasoning", h("div", {}, r.reasoning)]);
+  if (r.sql) panes.push(["SQL", codeEl(r.sql)]);
+  if (r.pandas) panes.push(["Pandas", codeEl(r.pandas)]);
+  if (r.anomalies) panes.push(["Anomalies", anomalyEl(r.anomalies)]);
+  if (r.quality) panes.push(["Data quality", qualityEl(r.quality)]);
+  if (r.table && r.table.rows.length) panes.push([`Data (${r.table.total_rows.toLocaleString()} rows)`, tableEl(r.table)]);
+  if (r.trace.length) panes.push(["Steps", h("div", {}, r.trace.map((s) => h("p", {}, h("b", {}, `${s.step}. ${s.action}`), s.purpose ? ` ${s.purpose}` : "", ` (${s.status}) ${s.summary}`)),
+    h("p", { class: "ds-meta" }, `Answered in ${(r.elapsed_ms / 1000).toFixed(1)}s`))]);
+
+  if (panes.length) {
+    const tabs = h("div", { class: "tabs", role: "tablist" });
+    const pane = h("div", { class: "tabpane", role: "tabpanel", hidden: true });
+    let open = -1;
+    panes.forEach(([name, node], i) => {
+      const tab = h("button", { class: "tab", role: "tab", "aria-selected": "false", onclick: () => {
+        const close = open === i; open = close ? -1 : i;
+        tabs.querySelectorAll(".tab").forEach((t, j) => t.setAttribute("aria-selected", String(j === open)));
+        pane.hidden = close; pane.replaceChildren(close ? "" : node);
+      } }, name);
+      tabs.append(tab);
+    });
+    card.append(tabs, pane);
+  }
+  if (r.follow_ups.length) card.append(h("div", { class: "follow" }, r.follow_ups.map((f) => h("button", { class: "chip", onclick: () => ask(f) }, f))));
+  return card;
+}
+
+/* ---------- chat ---------- */
+function setBusy(v) { busy = v; $("#send").disabled = v; $("#q").disabled = v; $("#btn-anom").disabled = v; $("#btn-quality").disabled = v; }
+
+async function ask(text) {
+  text = text.trim();
+  if (!text || busy || !datasets.length) return;
+  if (feedIsEmpty()) feed.replaceChildren();
+  feed.append(h("div", { class: "msg-user" }, text));
+  const progress = h("div", { class: "progress" }, h("div", { class: "dots" }, "Thinking"));
+  const holder = h("div", { class: "card" }, h("div", { class: "card-body" }, progress));
+  feed.append(holder); scrollDown(); setBusy(true); $("#q").value = "";
+
+  try {
+    const res = await api("/api/chat/stream", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ message: text }) });
+    if (!res.ok) throw new Error(errText(await res.json().catch(() => ({}))));
+    const reader = res.body.getReader(); const dec = new TextDecoder(); let buf = "";
+    for (;;) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      buf += dec.decode(value, { stream: true });
+      let idx;
+      while ((idx = buf.indexOf("\n\n")) >= 0) {
+        const chunk = buf.slice(0, idx); buf = buf.slice(idx + 2);
+        const ev = /^event: (.+)$/m.exec(chunk)?.[1]; const data = JSON.parse(/^data: (.+)$/m.exec(chunk)?.[1] || "{}");
+        if (ev === "step") {
+          const label = data.action === "run_sql" ? `Query: ${data.purpose || "running SQL"}` : data.action === "detect_anomalies" ? "Scanning for anomalies" : data.action === "data_quality" ? "Checking data quality" : "Retrying";
+          progress.insertBefore(h("div", { class: "step" + (data.status === "error" ? " err" : "") }, `${label} (${data.summary})`), progress.lastChild);
+        } else if (ev === "final") { holder.replaceWith(answerCard(data)); }
+        else if (ev === "error") { throw new Error(data.detail); }
+      }
+    }
+  } catch (e) {
+    holder.replaceWith(h("div", { class: "card err-card" }, h("div", { class: "card-body" }, e.message || "Request failed.")));
+  } finally { setBusy(false); renderDatasets(); scrollDown(); $("#q").focus(); }
+}
+
+async function runTool(path, opts, title, render) {
+  if (busy) return;
+  if (feedIsEmpty()) feed.replaceChildren();
+  feed.append(h("div", { class: "msg-user" }, title));
+  setBusy(true);
+  const res = await api(path, opts);
+  const body = await res.json().catch(() => ({}));
+  const content = h("div", { class: "card-body" });
+  if (res.ok) content.append(render(body.reports)); else content.textContent = errText(body);
+  feed.append(h("div", { class: "card" + (res.ok ? "" : " err-card") }, content));
+  setBusy(false); renderDatasets(); scrollDown();
+}
+
+/* ---------- wiring ---------- */
+$("#form").addEventListener("submit", (e) => { e.preventDefault(); ask($("#q").value); });
+$("#pick").addEventListener("click", () => $("#file").click());
+$("#file").addEventListener("change", (e) => { upload(e.target.files); e.target.value = ""; });
+const drop = $("#drop");
+["dragenter", "dragover"].forEach((t) => drop.addEventListener(t, (e) => { e.preventDefault(); drop.classList.add("over"); }));
+["dragleave", "drop"].forEach((t) => drop.addEventListener(t, (e) => { e.preventDefault(); drop.classList.remove("over"); }));
+drop.addEventListener("drop", (e) => upload(e.dataTransfer.files));
+$("#btn-anom").addEventListener("click", () => runTool("/api/anomalies", { method: "POST", headers: { "Content-Type": "application/json" }, body: "{}" }, "Find anomalies in all files", anomalyEl));
+$("#btn-quality").addEventListener("click", () => runTool("/api/quality", {}, "Check data quality", qualityEl));
+$("#btn-report").addEventListener("click", async () => {
+  const res = await api("/api/report");
+  const url = URL.createObjectURL(await res.blob());
+  const a = h("a", { href: url, download: "analysis-report.md" }); document.body.append(a); a.click(); a.remove(); URL.revokeObjectURL(url);
+});
+$("#btn-reset").addEventListener("click", async () => {
+  if (!confirm("Remove all files and clear the conversation?")) return;
+  await api("/api/reset", { method: "POST" });
+  datasets = []; charts.splice(0).forEach((c) => c.destroy()); renderDatasets(); renderEmpty();
+});
+
+(async () => { renderEmpty(); await loadDatasets(); renderEmpty(); })();
+</script>
+</body>
+</html>

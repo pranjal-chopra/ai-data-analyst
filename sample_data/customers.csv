@@ -1,0 +1,121 @@
+customer_id,customer_name,segment,country,signup_date
+C1000,Northwind Trading,Consumer,United States,2023-03-04
+C1001,Bluebird Trading,SMB,United States,2024-06-25
+C1002,Ironwood Trading,SMB,France,2024-04-03
+C1003,Harbor Trading,Consumer,United Kingdom,2023-11-04
+C1004,Summit Trading,Consumer,India,2023-10-31
+C1005,Lumen Trading,SMB,India,2024-08-24
+C1006,Cedar Trading,SMB,Germany,2023-03-02
+C1007,Atlas Trading,SMB,United Kingdom,2024-05-03
+C1008,Orbit Trading,Enterprise,India,2023-05-22
+C1009,Pioneer Trading,SMB,United Kingdom,2023-03-07
+C1010,Northwind Systems,SMB,United States,2024-01-04
+C1011,Bluebird Systems,SMB,United Kingdom,2024-11-13
+C1012,Ironwood Systems,Consumer,United Kingdom,2024-05-30
+C1013,Harbor Systems,SMB,India,2024-06-16
+C1014,Summit Systems,Enterprise,United Kingdom,2024-05-17
+C1015,Lumen Systems,SMB,United Kingdom,2024-07-04
+C1016,Cedar Systems,SMB,France,2023-12-26
+C1017,Atlas Systems,Consumer,United States,2023-03-31
+C1018,Orbit Systems,SMB,United Kingdom,2024-08-10
+C1019,Pioneer Systems,Consumer,United Kingdom,2023-11-12
+C1020,Northwind Retail,Consumer,India,2023-12-17
+C1021,Bluebird Retail,SMB,United States,2023-09-17
+C1022,Ironwood Retail,Consumer,France,2023-05-08
+C1023,Harbor Retail,Enterprise,United Kingdom,2024-10-10
+C1024,Summit Retail,Enterprise,United Kingdom,2024-07-01
+C1025,Lumen Retail,Enterprise,United Kingdom,2024-03-26
+C1026,Cedar Retail,Consumer,United Kingdom,2023-10-09
+C1027,Atlas Retail,SMB,India,2024-07-29
+C1028,Orbit Retail,Enterprise,United Kingdom,2024-01-17
+C1029,Pioneer Retail,SMB,France,2023-11-07
+C1030,Northwind Labs,Enterprise,India,2023-11-12
+C1031,Bluebird Labs,Consumer,France,2023-06-09
+C1032,Ironwood Labs,SMB,United Kingdom,2023-03-06
+C1033,Harbor Labs,SMB,India,2024-01-24
+C1034,Summit Labs,SMB,India,2024-09-13
+C1035,Lumen Labs,Consumer,India,2023-02-14
+C1036,Cedar Labs,SMB,United Kingdom,2024-08-23
+C1037,Atlas Labs,Enterprise,United Kingdom,2024-08-02
+C1038,Orbit Labs,Enterprise,United States,2023-07-13
+C1039,Pioneer Labs,Consumer,Germany,2024-03-18
+C1040,Northwind Logistics,Consumer,United Kingdom,2023-04-26
+C1041,Bluebird Logistics,Consumer,Germany,2024-06-14
+C1042,Ironwood Logistics,SMB,India,2024-05-05
+C1043,Harbor Logistics,Consumer,United States,2023-09-06
+C1044,Summit Logistics,Consumer,United Kingdom,2023-02-17
+C1045,Lumen Logistics,Consumer,United States,2024-11-10
+C1046,Cedar Logistics,SMB,United Kingdom,2023-11-08
+C1047,Atlas Logistics,SMB,France,2024-09-17
+C1048,Orbit Logistics,Enterprise,France,2024-04-19
+C1049,Pioneer Logistics,Consumer,United Kingdom,2024-06-28
+C1050,Northwind Studios,SMB,United Kingdom,2024-06-15
+C1051,Bluebird Studios,SMB,Germany,2023-05-17
+C1052,Ironwood Studios,SMB,United States,2023-09-12
+C1053,Harbor Studios,SMB,France,2023-11-23
+C1054,Summit Studios,Enterprise,United States,2023-12-15
+C1055,Lumen Studios,Consumer,India,2023-01-31
+C1056,Cedar Studios,Consumer,Germany,2024-01-18
+C1057,Atlas Studios,Consumer,India,2023-04-19
+C1058,Orbit Studios,SMB,United Kingdom,2024-06-04
+C1059,Pioneer Studios,Consumer,United Kingdom,2024-04-23
+C1060,Northwind Trading,SMB,India,2024-10-07
+C1061,Bluebird Trading,Consumer,India,2024-06-05
+C1062,Ironwood Trading,Enterprise,United Kingdom,2023-09-14
+C1063,Harbor Trading,SMB,France,2024-11-08
+C1064,Summit Trading,Enterprise,France,2023-10-15
+C1065,Lumen Trading,SMB,United States,2023-08-17
+C1066,Cedar Trading,SMB,France,2024-09-25
+C1067,Atlas Trading,Enterprise,Germany,2023-09-17
+C1068,Orbit Trading,Enterprise,Germany,2023-02-23
+C1069,Pioneer Trading,SMB,Germany,2023-11-25
+C1070,Northwind Systems,Enterprise,India,2024-07-10
+C1071,Bluebird Systems,Consumer,United States,2023-05-13
+C1072,Ironwood Systems,SMB,Germany,2023-11-21
+C1073,Harbor Systems,SMB,United Kingdom,2023-04-01
+C1074,Summit Systems,SMB,United Kingdom,2024-04-25
+C1075,Lumen Systems,Enterprise,India,2023-11-29
+C1076,Cedar Systems,Consumer,India,2023-08-20
+C1077,Atlas Systems,SMB,United Kingdom,2023-06-08
+C1078,Orbit Systems,Consumer,United Kingdom,2024-01-31
+C1079,Pioneer Systems,Enterprise,France,2024-04-13
+C1080,Northwind Retail,SMB,United Kingdom,2024-10-20
+C1081,Bluebird Retail,SMB,India,2023-11-03
+C1082,Ironwood Retail,Consumer,United Kingdom,2023-04-23
+C1083,Harbor Retail,SMB,United Kingdom,2024-08-05
+C1084,Summit Retail,SMB,United States,2024-03-16
+C1085,Lumen Retail,SMB,United Kingdom,2024-05-05
+C1086,Cedar Retail,SMB,United Kingdom,2023-03-10
+C1087,Atlas Retail,SMB,United Kingdom,2023-08-07
+C1088,Orbit Retail,SMB,United Kingdom,2024-06-21
+C1089,Pioneer Retail,Enterprise,United Kingdom,2024-08-05
+C1090,Northwind Labs,Consumer,United Kingdom,2023-11-01
+C1091,Bluebird Labs,Consumer,United Kingdom,2024-07-17
+C1092,Ironwood Labs,Enterprise,United Kingdom,2024-08-12
+C1093,Harbor Labs,SMB,France,2023-09-29
+C1094,Summit Labs,Enterprise,India,2024-09-20
+C1095,Lumen Labs,Consumer,Germany,2023-07-21
+C1096,Cedar Labs,SMB,United Kingdom,2023-06-17
+C1097,Atlas Labs,Consumer,France,2024-04-22
+C1098,Orbit Labs,Consumer,United States,2024-03-21
+C1099,Pioneer Labs,Consumer,United States,2023-04-08
+C1100,Northwind Logistics,Enterprise,United Kingdom,2024-08-05
+C1101,Bluebird Logistics,Consumer,United Kingdom,2023-05-20
+C1102,Ironwood Logistics,SMB,United Kingdom,2024-07-17
+C1103,Harbor Logistics,Enterprise,United Kingdom,2023-01-06
+C1104,Summit Logistics,SMB,France,2024-07-11
+C1105,Lumen Logistics,SMB,Germany,2024-07-04
+C1106,Cedar Logistics,Consumer,United Kingdom,2024-06-30
+C1107,Atlas Logistics,Consumer,Germany,2024-04-10
+C1108,Orbit Logistics,SMB,France,2023-11-27
+C1109,Pioneer Logistics,Consumer,United Kingdom,2024-05-08
+C1110,Northwind Studios,SMB,India,2023-07-13
+C1111,Bluebird Studios,SMB,United Kingdom,2024-06-30
+C1112,Ironwood Studios,SMB,United States,2024-01-24
+C1113,Harbor Studios,Consumer,United Kingdom,2023-11-18
+C1114,Summit Studios,Enterprise,India,2023-12-20
+C1115,Lumen Studios,Enterprise,United States,2024-02-03
+C1116,Cedar Studios,SMB,United States,2023-01-27
+C1117,Atlas Studios,Consumer,India,2023-04-08
+C1118,Orbit Studios,Consumer,India,2023-06-21
+C1119,Pioneer Studios,Consumer,France,2023-03-22
