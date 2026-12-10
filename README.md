@@ -12,16 +12,16 @@ Built for the Digital Back Office AI Engineer assignment.
 
 | | |
 | --- | --- |
-| ![Overview with uploaded files](docs/screenshots/01-overview.png) | ![Monthly trend chart](docs/screenshots/02-chart-trend.png) |
-| Upload and schema profile | Chart from real query results |
-| ![Join across files with SQL](docs/screenshots/03-join-sql.png) | ![Anomaly detection](docs/screenshots/04-anomalies.png) |
-| Multi-file join and generated SQL | Anomalies with reasons |
-| ![Data quality report](docs/screenshots/05-data-quality.png) | ![Conversation context](docs/screenshots/06-context.png) |
-| Data quality checks | Follow-up questions keep context |
+| ![Interface](docs/screenshots/01-interface.png) | ![Anomaly detection](docs/screenshots/02-anomalies.png) |
+| Upload, schema profile and example questions | Anomalies flagged with reasons |
+| ![General query](docs/screenshots/03-general-query.png) | ![Pie chart](docs/screenshots/04-pie-chart.png) |
+| Natural language question answered from the data | Pie chart built from real query results |
+| ![Second general query](docs/screenshots/05-general-query-2.png) | ![Multi-series chart](docs/screenshots/06-multi-series.png) |
+| Table answer with the key findings | Multi-series bar chart |
 
-![Reasoning and steps](docs/screenshots/07-reasoning-steps.png)
+![Generated SQL and pandas code](docs/screenshots/07-generate-code.png)
 
-Reasoning and step trace behind an answer.
+Generated SQL and pandas code with copy buttons.
 
 ## Features
 
