@@ -6,7 +6,7 @@ Built for the Digital Back Office AI Engineer assignment.
 
 **Quick links:** [Architecture diagram](#architecture) | [Screenshots](#screenshots) | [Quick start](#quick-start) | [Bonus features](#bonus-features) | [Assumptions](#assumptions-and-limitations)
 
-**Demo video:** add your link here (10 to 30 seconds)
+**Demo video:** [Demo video](https://drive.google.com/file/d/1a6zr8TvyIir-B1ZmtbIohv_VZdUVnu0w/view?usp=sharing)
 
 ## Screenshots
 
